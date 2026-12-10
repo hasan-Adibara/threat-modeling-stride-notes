@@ -82,6 +82,35 @@ A story that explains why I trust the diff more than the diagram: on one assessm
 
 Threat modeling, done this way, is not documentation -- it is the cheapest form of penetration testing that exists, because every boundary question you answer in the room is an exploit you will never have to write. I would rather interrogate a diagram for ninety minutes than discover the missing authentication answer at packet speed.
 
+## The Dialectic
+
+Objection one: "STRIDE is dated -- modern practice uses attack trees or risk frameworks." The taxonomy is dated; the walk is not, and the walk pays. The six questions are a completeness check on boundaries, and no replacement framework has improved on mechanical completeness against brainstorming selection bias. I have run attack trees on telecom interconnects; they produce the same shallow-gradient boundaries the six questions flag in a tenth of the time. Objection two: "Threat modeling cannot keep up with continuous deployment." True for the workshop model -- which is why re-modeling is trigger-based and diffed: the model that updates on deployment events keeps pace with the pipeline. Objection three, the sharpest: "This is security theater for enterprises that can just pentest instead." The arithmetic answers it: a pentest finds the gaps the tester thinks to probe, and the inventory tells the tester which probes matter. The two are not substitutes -- the model is the pentest targeting system, and running one without the other is paying for ammunition and skipping the map.
+
+## The End-to-End Trace
+
+One session, from booking to backlog. Minutes one through fifteen: boundary enumeration only -- every crossing written to the inventory table, no threats discussed; twenty-three boundaries for a mid-size SaaS estate. Minutes fifteen through sixty: the six questions per boundary, weighted -- the deep budget goes to five shallow-gradient boundaries, the rest get mechanical passes. Minute forty-one: the pivot -- the partner-IdP authorization column reads "audience claim," and the owning engineer says the audience check was removed during an upgrade "temporarily" fourteen months ago. Logged as an open question with an owner and a date, not resolved in the room. Minute seventy-five: the CI-runner-to-registry row answers "OIDC federation" for authentication and nothing for authorization -- wildcard repo pattern, no owner. Minutes eighty through ninety: every gap mapped to a test case in the pentest plan; the open questions mapped to tickets. The following pentest found three findings on the partner-IdP boundary and one on the CI row -- four findings predicted by two table rows, at a cost of ninety minutes.
+
+## The Actor-Tier Analysis
+
+How each tier meets the model.
+
+| Actor tier | Boundary behavior | What they exploit | What the model denies them |
+|---|---|---|---|
+| opportunistic scanner | probes the outermost edge only | default-exposed surfaces | edge boundary answers in the inventory |
+| organized intrusion actor | climbs gradients one slope at a time | shallow-gradient internal boundaries | gradient weighting in the test plan |
+| compromised partner | arrives already inside a trusted crossing | over-trusted federation edges | per-boundary authorization answers |
+| malicious insider | uses legitimate crossings abusively | crossings with evidence column gaps | the evidence-produced column |
+
+The scanner tier never crosses a boundary, which is why perimeter-only modeling looks adequate right up until the organized tier arrives and starts climbing. The partner tier is the telecom nightmare and the web-estate reality alike -- a compromised partner is a trusted crossing turned hostile, and the model forces the authorization question before the compromise rather than after. Prioritization follows gradient depth: the shallowest gradient with the highest-value asset gets the deep budget, and the tier clients worry least about (partner, insider) is usually the one their inventory answers least well.
+
+## The Detection Rule
+
+The stale-model section deserves an operational statement. Condition: any of the following -- a deployed service absent from the model's boundary inventory (CMDB-to-model diff), a boundary row with an empty authentication or authorization column, a model older than the last major architecture change, or a pentest finding class recurring on one boundary more than twice. Threshold: any condition triggers a re-model of the affected boundaries; the recurring-finding condition also escalates the boundary to the top of the next pentest plan. Pairs with the scripted diff (normalized on endpoints and CIDRs, run quarterly) and the tracker cross-reference -- threats without tickets are counted, and the count goes to the model owner, not to security. Known false positives: services that merely renamed -- which is why the diff normalizes on endpoints rather than names, and a rename-only diff should produce zero findings. The quiet power: model decay becomes a monitored condition, converting "the model is stale" from a colleague complaint into an alert with an owner.
+
+## Hunt-Next
+
+Where threat modeling goes next, in yield order for my engagements. First: agentic AI architectures -- tool-calling pipelines, agent-to-agent boundaries, and model-to-production edges are new boundaries with no convention for what authenticates a crossing; the six questions apply unchanged and almost nobody has answers yet. Second: SBA cores maturing past first deployments -- the NRF any-to-any overlay is three years old in some networks, and the accumulated exceptions deserve a re-walk against the 33.501 text. Third: supply-chain boundaries as first-class crossings -- module registries, artifact stores, and CI federation edges the last decade of models treated as infrastructure. Fourth: cross-organization model exchange -- two partners diffing their shared boundary rows against each other, which would have caught the audience-claim removal in the trace above at the boundary's other end. Fifth: modeling the model process -- trigger coverage, diff normalization quality, and open-question closure rates as program telemetry. The boundaries keep multiplying; the six questions have not needed a seventh yet.
+
 ---
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
