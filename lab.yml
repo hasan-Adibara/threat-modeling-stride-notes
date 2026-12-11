@@ -1,0 +1,32 @@
+# Threat modeling STRIDE lab -- boundary register drill, ~15 minutes.
+# Offline: the validator runs on the embedded register or on your own
+# exported rows. Modeling itself needs only a whiteboard; the tool checks
+# the artifact, not the network.
+#
+# SETUP:
+#   1. python v5-poc\threat-modeling-stride-notes-poc.py --selftest
+#   2. Model ONE real boundary from your estate in a 30-minute session:
+#        - name the crossing principal (what authenticates the crossing)
+#        - list the controls in order (each = one gradient step)
+#        - answer the six STRIDE questions per row
+#        - set a review trigger (deploy event, quarterly, schema change)
+#   3. Put the row into REGISTER in the POC and re-run: every FAIL is a
+#      boundary where findings will recur.
+#
+# DRILL MAPPING (README vocabulary -> tool fields):
+#   trust gradient        -> controls list (depth = steps an attacker climbs)
+#   boundary interrogation -> stride answers per row
+#   staleness control     -> last_review + trigger
+#   shallow-gradient call -> gradient 0-1/5 rows in PREDICTION line
+#
+# WHAT THIS LAB TEACHES: the six questions are cheap; the discipline is
+# writing the answers down per boundary so the model can be diffed, scored,
+# and audited instead of re-argued from memory every quarter.
+services:
+  register-fixture:
+    image: python:3.12-alpine
+    container_name: stride-lab
+    command: python /app/v5-poc/threat-modeling-stride-notes-poc.py --selftest
+    volumes:
+      - ..:/app
+    working_dir: /app
