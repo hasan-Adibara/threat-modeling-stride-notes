@@ -139,12 +139,12 @@ On the four-row embedded register it passes two boundaries, fails the partner ro
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
 
-## The senior layer
+## Past the basics
 
-### Where it breaks at scale
+### At fleet size
 STRIDE-per-element workshops produce diagrams; the senior surface is *model maintenance under change* — a threat model is stale the day after the first epic ships, and the senior practice is anchoring the model to the change process: every architecture-decision record updates the boundary inventory, every new integration re-interrogates its trust edges. At scale the deliverable is a living boundary register plus the review trigger that keeps it true, not a workshop artifact.
 
-### The advanced variant
+### Past the playbook
 Two disciplines past the categories: *the adversary-voiced interrogation* (for each boundary, ask what the three most economical attacks across it would look like in this estate's actual tech — the STRIDE letters organize the question; the answer must be estate-specific or it is filler), and *the telecom/legacy overlay* (interconnect boundaries, vendor management paths, and the signaling-plane trust that web-era models never enumerate — the telco estate's threat model has categories the standard method misses). The advanced artifact connects each modeled threat to the control, test, or acceptance decision that handles it — a threat model that ends at "identified" has failed halfway.
 
 ### The hand-off
